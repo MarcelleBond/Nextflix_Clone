@@ -40,7 +40,7 @@ class MyApp extends StatelessWidget {
             return const SplashScreen();
           }
           return context.watch<AccountProvider>().session != null
-              ? const HomeScreen()
+              ? const AccountScreen()
               : const OnboardingScreen();
         },
       ),
@@ -65,6 +65,13 @@ class MyApp extends StatelessWidget {
           builder: (context) => context.watch<AccountProvider>().session == null
               ? const OnboardingScreen()
               : const HomeScreen(),
+        );
+      case AccountScreen.routeName:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (context) => context.watch<AccountProvider>().session == null
+              ? const OnboardingScreen()
+              : const AccountScreen(),
         );
       default:
         return MaterialPageRoute(
